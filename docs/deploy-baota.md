@@ -1,28 +1,27 @@
-# 魔改nmmp 云端加固 · 宝塔面板部署（IP 直接访问）
+# 宝塔面板部署
 
-> 服务器：4H4G / x86_64 或 arm64 / 宝塔面板 + Nginx + PHP 8.x
-> 用 IP 访问完全没问题（域名同理，只是绑个域名而已）
-
----
-
-## 0. 上传
-
-把 `魔改nmmp-web.zip` 上传到 `/www/wwwroot/` 并解压，得到：
-
-```
-/www/wwwroot/xuejiyvm-web/
-```
+> 环境：4H4G 起，x86_64 或 arm64，宝塔面板 + Nginx + PHP 8.x
+> 用 IP 直接访问即可，绑域名是可选操作。
 
 ---
 
-## 1. 终端跑一键装（宝塔 → 终端）
+## 0. 取代码
 
 ```bash
-cd /www/wwwroot/xuejiyvm-web
+cd /www/wwwroot
+git clone https://github.com/xuejiy666-ai/xuejiyvm.git xuejiyvm-web
+cd xuejiyvm-web
+```
+
+---
+
+## 1. 一键安装
+
+```bash
 bash install-bt.sh
 ```
 
-它做 5 件事：
+它会依次处理：
 
 | 步骤 | 内容 |
 |---|---|
@@ -30,7 +29,7 @@ bash install-bt.sh
 | 2 | 装 **OLLVM 23.1.4** 到 `/opt/ollvm23`（按你的 CPU 架构自动选 amd64 / arm64 包） |
 | 3 | 装 **NDK r27c** 到 `/opt/ndk`（含 riscv64，700MB，慢点正常） |
 | 4 | 自动探测 `SHELL_CC` / `SHELL_SYSROOT` |
-| 5 | 把路径写进 `config.php` |
+| 5 | 把路径写进 `config.php`，首次部署自动生成签名密钥 |
 
 跑完会看到：
 
