@@ -1,0 +1,12 @@
+# 二进制资源，避免换行转换破坏文件
+*.jar binary
+*.jks binary
+*.so binary
+*.png binary
+*.webp binary
+*.zip binary
+
+# 文档换行
+*.md text eol=lf
+*.php text eol=lf
+*.sh text eol=lf

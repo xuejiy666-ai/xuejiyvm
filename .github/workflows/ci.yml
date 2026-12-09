@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 PHP
+        run: sudo apt-get update && sudo apt-get install -y php-cli
+      - name: PHP 语法检查
+        run: |
+          set -e
+          for f in config.php config.example.php lib/*.php public/*.php; do
+            php -l "$f"
+          done
+      - name: Shell 语法检查
+        run: |
+          bash -n bin/gen-sign.sh
+          bash -n install-bt.sh
+      - name: 引擎与壳资源存在性
+        run: |
+          set -e
+          test -f bin/nmmpkt.jar
+          test -f bin/shell-src/vmp_stub.c
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            test -f "bin/engines/$abi/stub.so"
+            test -f "bin/engines/$abi/libvmp.so"
+          done
+          echo "OK"

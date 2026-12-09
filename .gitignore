@@ -1,0 +1,23 @@
+# 运行时数据（任务、上传、日志、限流）
+data/
+
+# 签名私钥与生成物 —— 绝不要提交
+bin/sign.jks
+bin/sign.jks.bak
+*.jks
+*.keystore
+*.p12
+
+# 每包现编壳的中间产物
+bin/shell-src/out/
+bin/shell-src/*.o
+
+# 本机配置（含密码）
+config.local.php
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
